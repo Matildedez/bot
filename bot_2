@@ -1,0 +1,39 @@
+import discord
+from discord.ext import commands
+import random
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'Hai fatto l\'accesso come {bot.user}')
+
+@bot.command()
+async def ciao(ctx, nome = 'Matilde'):
+    await ctx.send(f'Ciao {nome}! Sono un bot {bot.user}!')
+
+@bot.command()
+async def add(ctx, num_1: int, num_2: int):
+    risultato = num_1 + num_2
+    await ctx.send(risultato)
+
+@bot.command()
+async def joined(ctx, member: discord.Member):
+    """Says when a member joined."""
+    await ctx.send(f'{member.name} joined in {member.joined_at}')
+
+@bot.command()
+async def guess(ctx, number: int):
+    """Guess a random number from 1 to 6."""
+    value = random.randint(1, 6)
+    await ctx.tick(number == value)
+
+@bot.command()
+async def userinfo(ctx: commands.Context, user: discord.User):
+    user_id = user.id
+    username = user.name
+    avatar = user.display_avatar.url
+    await ctx.send(f'User found: {user_id} -- {username}\n{avatar}')
